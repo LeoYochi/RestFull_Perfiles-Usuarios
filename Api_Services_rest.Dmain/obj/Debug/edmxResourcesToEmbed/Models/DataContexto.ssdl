@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="productosDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="direcciones">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="calle" Type="varchar" MaxLength="100" />
+    <Property Name="colonia" Type="varchar" MaxLength="100" />
+    <Property Name="NumInterior" Type="varchar" MaxLength="100" />
+    <Property Name="NumExterior" Type="varchar" MaxLength="100" />
+    <Property Name="Municipio" Type="varchar" MaxLength="100" />
+    <Property Name="idPerfilUsuario" Type="int" />
+  </EntityType>
+  <EntityType Name="perfilUsuario">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="nombre" Type="varchar" MaxLength="100" />
+    <Property Name="apellidoPaterno" Type="varchar" MaxLength="100" />
+    <Property Name="apellidoMaterno" Type="varchar" MaxLength="100" />
+    <Property Name="fechaNacimiento" Type="date" />
+    <Property Name="rfc" Type="varchar" MaxLength="30" />
+    <Property Name="idUsuario" Type="int" />
+  </EntityType>
+  <EntityType Name="roles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="strValor" Type="varchar" MaxLength="50" />
+    <Property Name="strDescripcion" Type="nchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="telefonos">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="celular" Type="varchar" MaxLength="10" />
+    <Property Name="casa" Type="varchar" MaxLength="10" />
+    <Property Name="oficina" Type="varchar" MaxLength="10" />
+    <Property Name="idPerfilUsuario" Type="int" />
+  </EntityType>
+  <EntityType Name="UsuarioRoles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="idUsuario" Type="int" />
+    <Property Name="idRol" Type="int" />
+  </EntityType>
+  <EntityType Name="usuarios">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="username" Type="varchar" MaxLength="100" />
+    <Property Name="password" Type="varchar" MaxLength="100" />
+    <Property Name="suspendido" Type="bit" />
+  </EntityType>
+  <Association Name="FK_direcciones_perfilUsuario">
+    <End Role="perfilUsuario" Type="Self.perfilUsuario" Multiplicity="0..1" />
+    <End Role="direcciones" Type="Self.direcciones" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="perfilUsuario">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="direcciones">
+        <PropertyRef Name="idPerfilUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_perfilUsuario_usuarios">
+    <End Role="usuarios" Type="Self.usuarios" Multiplicity="0..1" />
+    <End Role="perfilUsuario" Type="Self.perfilUsuario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="usuarios">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="perfilUsuario">
+        <PropertyRef Name="idUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_telefonos_perfilUsuario">
+    <End Role="perfilUsuario" Type="Self.perfilUsuario" Multiplicity="0..1" />
+    <End Role="telefonos" Type="Self.telefonos" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="perfilUsuario">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="telefonos">
+        <PropertyRef Name="idPerfilUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UsuarioRoles_roles">
+    <End Role="roles" Type="Self.roles" Multiplicity="0..1" />
+    <End Role="UsuarioRoles" Type="Self.UsuarioRoles" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="roles">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="UsuarioRoles">
+        <PropertyRef Name="idRol" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UsuarioRoles_usuarios">
+    <End Role="usuarios" Type="Self.usuarios" Multiplicity="0..1" />
+    <End Role="UsuarioRoles" Type="Self.UsuarioRoles" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="usuarios">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="UsuarioRoles">
+        <PropertyRef Name="idUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="productosDBModelStoreContainer">
+    <EntitySet Name="direcciones" EntityType="Self.direcciones" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="perfilUsuario" EntityType="Self.perfilUsuario" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="roles" EntityType="Self.roles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="telefonos" EntityType="Self.telefonos" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UsuarioRoles" EntityType="Self.UsuarioRoles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="usuarios" EntityType="Self.usuarios" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_direcciones_perfilUsuario" Association="Self.FK_direcciones_perfilUsuario">
+      <End Role="perfilUsuario" EntitySet="perfilUsuario" />
+      <End Role="direcciones" EntitySet="direcciones" />
+    </AssociationSet>
+    <AssociationSet Name="FK_perfilUsuario_usuarios" Association="Self.FK_perfilUsuario_usuarios">
+      <End Role="usuarios" EntitySet="usuarios" />
+      <End Role="perfilUsuario" EntitySet="perfilUsuario" />
+    </AssociationSet>
+    <AssociationSet Name="FK_telefonos_perfilUsuario" Association="Self.FK_telefonos_perfilUsuario">
+      <End Role="perfilUsuario" EntitySet="perfilUsuario" />
+      <End Role="telefonos" EntitySet="telefonos" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UsuarioRoles_roles" Association="Self.FK_UsuarioRoles_roles">
+      <End Role="roles" EntitySet="roles" />
+      <End Role="UsuarioRoles" EntitySet="UsuarioRoles" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UsuarioRoles_usuarios" Association="Self.FK_UsuarioRoles_usuarios">
+      <End Role="usuarios" EntitySet="usuarios" />
+      <End Role="UsuarioRoles" EntitySet="UsuarioRoles" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
